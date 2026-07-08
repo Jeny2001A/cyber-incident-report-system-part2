@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Incident Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #0f0f1a;
+            color: #cdd6f4;
+        }
+
+        h1 {
+            color: #89b4fa;
+        }
+
+        .card {
+            background: #1e1e2e;
+            padding: 20px;
+            border-left: 4px solid #89b4fa;
+            border-radius: 5px;
+        }
+
+        a {
+            color: #89b4fa;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Incident Details</h1>
+
+    <div class="card">
+
+        <h2>{{ incident.title }}</h2>
+
+        <p>
+            <strong>Description:</strong><br>
+            {{ incident.description }}
+        </p>
+
+        <p>
+            <strong>Reported:</strong><br>
+            {{ incident.reported_at|date:"d/m/Y H:i" }}
+        </p>
+
+    </div>
+
+    <br>
+
+    <a href="{% url 'home' %}">← Back to Home</a>
+
+</body>
+
+</html>

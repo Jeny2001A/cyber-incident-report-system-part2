@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Edit Incident</title>
+
+<style>
+
+body{
+font-family:Arial;
+max-width:800px;
+margin:auto;
+padding:20px;
+background:#0f0f1a;
+color:#cdd6f4;
+}
+
+input,
+textarea{
+width:100%;
+padding:10px;
+margin:8px 0;
+background:#1e1e2e;
+color:#cdd6f4;
+border:1px solid #45475a;
+border-radius:4px;
+}
+
+button{
+background:#89b4fa;
+color:#1e1e2e;
+padding:10px 20px;
+border:none;
+border-radius:4px;
+cursor:pointer;
+font-weight:bold;
+}
+
+a{
+color:#89b4fa;
+text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Edit Incident</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button type="submit">
+
+Save Changes
+
+</button>
+
+</form>
+
+<br>
+
+<a href="{% url 'home' %}">
+
+← Back
+
+</a>
+
+</body>
+
+</html>

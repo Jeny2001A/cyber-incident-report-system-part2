@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
 
 <head>
-    <meta charset='UTF-8'>
+    <meta charset="UTF-8">
     <title>Cyber Incident Report System</title>
 
     <style>
+
         body {
             font-family: Arial, sans-serif;
             max-width: 800px;
@@ -15,9 +16,11 @@
             color: #cdd6f4;
         }
 
+
         h1 {
             color: #89b4fa;
         }
+
 
         input,
         textarea {
@@ -28,9 +31,12 @@
             color: #cdd6f4;
             border: 1px solid #45475a;
             border-radius: 4px;
+            box-sizing: border-box;
         }
 
+
         button {
+
             background: #89b4fa;
             color: #1e1e2e;
             padding: 10px 24px;
@@ -38,55 +44,271 @@
             border-radius: 4px;
             cursor: pointer;
             font-weight: bold;
+
         }
+
+
+        button:hover {
+
+            background: #74c7ec;
+
+        }
+
 
         .incident-card {
+
             background: #1e1e2e;
             border-left: 4px solid #89b4fa;
-            padding: 12px;
-            margin: 10px 0;
-            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+
         }
+
+
+        label {
+
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+
+        }
+
+
+        .helptext,
+        ul.errorlist {
+
+            color: #f38ba8;
+
+        }
+
+
+        a {
+
+            color: #89b4fa;
+            text-decoration: none;
+            font-weight: bold;
+
+        }
+
+
+        a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        hr {
+
+            margin: 30px 0;
+            border: 1px solid #45475a;
+
+        }
+
+
+        .actions {
+
+            margin-top: 15px;
+
+        }
+
+
+        .actions a {
+
+            margin-right: 20px;
+
+        }
+
+
+        .delete-link {
+
+            color: #f38ba8;
+
+        }
+
+
+        .logout {
+
+            text-align: right;
+            margin-bottom: 20px;
+
+        }
+
+
     </style>
+
 </head>
 
+
 <body>
-    <h1>🔐 Cyber Incident Report System</h1>
 
-    <p>Report and track cybersecurity incidents.</p>
 
-    <h2>Report a New Incident</h2>
+    <div class="logout">
 
-    <form method='POST'>
+        <form method="POST" action="{% url 'logout' %}">
+
+            {% csrf_token %}
+
+            <button type="submit">
+
+                🚪 Cerrar sesión
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+
+    <h1>
+        🔐 Cyber Incident Report System
+    </h1>
+
+
+
+    <p>
+        Usuario conectado:
+        <strong>
+            {{ request.user.username }}
+        </strong>
+    </p>
+
+
+
+    <p>
+        Report and track cybersecurity incidents.
+    </p>
+
+
+
+    <h2>
+        Report a New Incident
+    </h2>
+
+
+
+    <form method="POST">
+
         {% csrf_token %}
 
-        <input
-            type='text'
-            name='title'
-            placeholder='Incident Title'
-            required
-        >
 
-        <textarea
-            name='description'
-            rows='4'
-            placeholder='Describe the incident...'
-            required
-        ></textarea>
+        {{ form.as_p }}
 
-        <button type='submit'>Submit Incident</button>
+
+        <button type="submit">
+
+            Submit Incident
+
+        </button>
+
+
     </form>
 
-    <h2>Reported Incidents</h2>
+
+
+
+    <hr>
+
+
+
+    <h2>
+        Reported Incidents
+    </h2>
+
+
 
     {% for incident in incidents %}
-        <div class='incident-card'>
-            <strong>{{ incident.title }}</strong>
-            <p>{{ incident.description }}</p>
+
+
+
+    <div class="incident-card">
+
+
+
+        <h3>
+
+            <a href="{% url 'incident_detail' incident.id %}">
+
+                {{ incident.title }}
+
+            </a>
+
+        </h3>
+
+
+
+        <p>
+
+            {{ incident.description }}
+
+        </p>
+
+
+
+        <small>
+
+            <strong>
+                Reported:
+            </strong>
+
+            {{ incident.reported_at|date:"d/m/Y H:i" }}
+
+        </small>
+
+
+
+        <div class="actions">
+
+
+            <a href="{% url 'incident_detail' incident.id %}">
+
+                👁 View
+
+            </a>
+
+
+
+            <a href="{% url 'incident_edit' incident.id %}">
+
+                ✏ Edit
+
+            </a>
+
+
+
+            <a class="delete-link" href="{% url 'incident_delete' incident.id %}">
+
+                🗑 Delete
+
+            </a>
+
+
+
         </div>
+
+
+
+    </div>
+
+
+
     {% empty %}
-        <p>No incidents reported yet.</p>
+
+
+
+        <p>
+            No incidents reported yet.
+        </p>
+
+
+
     {% endfor %}
+
+
+
 </body>
+
 
 </html>
